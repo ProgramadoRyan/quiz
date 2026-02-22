@@ -1,0 +1,497 @@
+/* RESET GLOBAL */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* VARIÁVEIS DE CORES */
+:root {
+    --pink: #7ab3d4;
+    /* nebula blue (was petal pink) */
+    --pink-deep: #c49a6c;
+    /* muted gold (was deep pink) */
+    --lilac: #1a3a5c;
+    /* deep cosmic blue (was lilac) */
+    --lilac-dark: #c8a96e;
+    /* warm gold (was lilac-dark) */
+    --beige: #0d1b2e;
+    /* dark cosmic (was beige) */
+    --rose-text: #e8d5b7;
+    /* warm parchment white (was rose-text) */
+    --soft-text: #b8cfe8;
+    /* soft nebula blue-white (was soft-text) */
+    --white: #f0f6ff;
+    /* cool soft white (was white) */
+    --radius: 18px;
+    --shadow: 0 8px 32px rgba(10, 30, 70, 0.45);
+}
+
+/* FUNDO DA PÁGINA */
+html,
+body {
+    min-height: 100%;
+    background-image: url(assets/fundo.jpg);
+    background-size: cover;
+    background-position: center;
+    font-family: 'Lato', sans-serif;
+    color: var(--white);
+    overscroll-behavior: none;
+}
+
+/* FUNDO COM CORAÇÕES FLUTUANTES */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(200, 220, 255, .12) 1px, transparent 1px),
+        radial-gradient(circle, rgba(180, 200, 255, .08) 1px, transparent 1px);
+    background-size: 40px 40px, 60px 60px;
+    background-position: 0 0, 20px 20px;
+    animation: bgDrift 18s linear infinite;
+}
+
+/* ANIMAÇÃO DO FUNDO */
+@keyframes bgDrift {
+    from {
+        background-position: 0 0, 20px 20px;
+    }
+
+    to {
+        background-position: 0 40px, 20px 60px;
+    }
+}
+
+/* ============================================================
+   CONTAINER PRINCIPAL DO APP
+============================================================ */
+#app {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 48px;
+}
+
+/* ============================================================
+   CARTÃO BASE (USADO EM TODAS AS TELAS)
+============================================================ */
+.card {
+    background: rgba(8, 20, 50, 0.68);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(100, 160, 220, 0.30);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 40px 28px 36px;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+
+    /* ANIMAÇÃO DO CARD */
+    opacity: 0;
+    transform: translateY(22px);
+    animation: fadeUp .55s ease forwards;
+}
+
+/* ANIMAÇÃO DE ENTRADA DO CARD */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   TIPOGRAFIA
+============================================================ */
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 6vw, 2.3rem);
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--rose-text);
+    /* warm parchment */
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.card-subtitle {
+    font-size: .97rem;
+    font-weight: 300;
+    color: var(--soft-text);
+    /* nebula blue-white */
+    letter-spacing: .02em;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+/* ============================================================
+   CORAÇÕES DECORATIVOS
+============================================================ */
+.hearts {
+    font-size: 1.5rem;
+    letter-spacing: 6px;
+    margin-bottom: 22px;
+    display: block;
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* ANIMAÇÃO DE BATIMENTO DOS CORAÇÕES */
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* ============================================================
+   BOTÕES
+============================================================ */
+.btn-primary {
+    display: inline-block;
+    width: 100%;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #b5813e, #c8a96e);
+    /* muted gold gradient */
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: normal;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: .04em;
+    box-shadow: 0 4px 18px rgba(180, 140, 60, 0.32);
+    transition: transform .2s, box-shadow .2s, filter .2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 26px rgba(180, 140, 60, 0.42);
+    filter: brightness(1.05);
+    outline: none;
+}
+
+.btn-primary:active {
+    transform: scale(.98);
+}
+
+/* OPÇÕES DE RESPOSTA */
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.btn-option {
+    width: 100%;
+    padding: 15px 18px;
+    background: rgba(10, 25, 60, 0.60);
+    border: 1.8px solid rgba(100, 160, 220, 0.35);
+    border-radius: var(--radius);
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: var(--white);
+    cursor: pointer;
+    text-align: left;
+    transition: background .18s, border-color .18s, transform .15s, color .18s;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.4;
+}
+
+/* HOVER DAS OPÇÕES */
+.btn-option:hover:not(:disabled) {
+    background: rgba(30, 70, 130, 0.55);
+    border-color: rgba(120, 180, 240, 0.65);
+    transform: translateX(3px);
+}
+
+/* OPÇÃO CORRETA */
+.btn-option.correct {
+    background: rgba(50, 130, 100, 0.35);
+    border-color: #5acea0;
+    color: #a8f0d0;
+    font-weight: 700;
+}
+
+/* OPÇÃO ERRADA */
+.btn-option.wrong {
+    background: rgba(120, 30, 50, 0.40);
+    border-color: #c06070;
+    color: #f0a0b0;
+}
+
+/* OPÇÃO DESATIVADA */
+.btn-option:disabled {
+    cursor: default;
+}
+
+/* ============================================================
+   BARRA DE PROGRESSO
+============================================================ */
+.progress-wrap {
+    margin-bottom: 24px;
+}
+
+.progress-label {
+    font-size: .82rem;
+    color: var(--lilac-dark);
+    /* warm gold label */
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.progress-bar-bg {
+    height: 6px;
+    background: rgba(20, 50, 100, 0.50);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7ab3d4, #c8a96e);
+    /* nebula-blue to gold */
+    border-radius: 99px;
+    transition: width .45s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ============================================================
+   TEXTO DA PERGUNTA
+============================================================ */
+.question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+    font-style: normal;
+    color: var(--rose-text);
+    /* warm parchment */
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+/* ============================================================
+   IMAGEM DA PERGUNTA
+============================================================ */
+.question-image-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.question-img {
+    width: 80%;
+    max-width: 340px;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 6px 28px rgba(10, 40, 100, 0.50);
+    border: 2px solid rgba(100, 160, 220, 0.45);
+    background: rgba(8, 20, 50, 0.55);
+    padding: 6px;
+    display: block;
+    transition: opacity .3s ease;
+}
+
+/* ============================================================
+   PERGUNTA ABERTA
+============================================================ */
+.open-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.8px solid rgba(100, 160, 220, 0.35);
+    border-radius: var(--radius);
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: var(--white);
+    background: rgba(10, 25, 60, 0.60);
+    resize: none;
+    outline: none;
+    margin-top: 22px;
+    transition: border-color .2s;
+    line-height: 1.5;
+    min-height: 100px;
+}
+
+.open-input:focus {
+    border-color: var(--lilac-dark);
+}
+
+.open-hint {
+    font-size: .82rem;
+    color: var(--lilac-dark);
+    margin-top: 8px;
+    font-style: normal;
+}
+
+/* ============================================================
+   TELA DE RESULTADO
+============================================================ */
+.score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a3a5c, #c8a96e);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 0 0 10px rgba(100, 160, 220, 0.18);
+    animation: popIn .5s cubic-bezier(.35, 1.6, .55, 1) forwards;
+    opacity: 0;
+}
+
+/* ANIMAÇÃO DO SCORE */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.score-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    color: var(--white);
+    line-height: 1;
+}
+
+.score-label {
+    font-size: .72rem;
+    color: var(--lilac-dark);
+    /* gold label */
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.result-msg {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: normal;
+    color: var(--rose-text);
+    /* warm parchment */
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.result-love-note {
+    font-size: .93rem;
+    font-weight: 300;
+    font-style: normal;
+    color: var(--soft-text);
+    line-height: 1.8;
+    padding: 18px 20px;
+    background: rgba(10, 30, 80, 0.45);
+    border-left: 3px solid var(--lilac-dark);
+    /* gold accent border */
+    border-radius: 0 14px 14px 0;
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+.open-answer-display {
+    font-size: .9rem;
+    color: var(--soft-text);
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background: rgba(15, 35, 80, 0.45);
+    border-radius: 14px;
+    border: 1.5px dashed rgba(100, 160, 220, 0.45);
+    line-height: 1.7;
+    text-align: left;
+}
+
+.open-answer-label {
+    font-size: .78rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--lilac-dark);
+    /* gold label */
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* ============================================================
+   DIVISÓRIA
+============================================================ */
+.divider {
+    border: none;
+    border-top: 1px solid rgba(80, 130, 200, 0.30);
+    margin: 22px 0;
+}
+
+/* ============================================================
+   ELEMENTOS OCULTOS
+============================================================ */
+.hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   CORAÇÕES FLUTUANTES ANIMADOS
+============================================================ */
+.fheart {
+    position: fixed;
+    bottom: -60px;
+    pointer-events: none;
+    z-index: 0;
+    font-style: normal;
+    line-height: 1;
+    user-select: none;
+    animation: floatUp linear forwards;
+    will-change: transform, opacity;
+}
+
+/* ============================================================
+   LOGO
+============================================================ */
+.logo {
+    display: block;
+    margin: 0 auto 16px;
+    max-width: 90px;
+    width: 100%;
+    border-radius: 50%;
+    opacity: 0.92;
+    filter: drop-shadow(0 2px 10px rgba(100, 160, 220, 0.40));
+}
+
+/* ANIMAÇÃO DOS CORAÇÕES SUBINDO */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: var(--fh-opacity);
+    }
+
+    70% {
+        opacity: var(--fh-opacity);
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O quanto você me conhece? 💌</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet" />
+
+    <!-- ESTILO PRINCIPAL -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- APLICATIVO PRINCIPAL -->
+    <div id="app">
+
+        <!-- TELA INICIAL -->
+        <div id="screen-landing" class="card">
+            <img src="assets/logo.jpeg" alt="Logo" class="logo" />
+            <span class="hearts" aria-hidden="true"></span>
+            <h1 class="card-title">O quanto você<br />me conhece?</h1>
+            <p class="card-subtitle">Fiz isso pra você responder<br />com amor 💌</p>
+            <button class="btn-primary" onclick="startQuiz()">Começar 💖</button>
+        </div>
+
+        <!-- TELA DO QUIZ -->
+        <div id="screen-quiz" class="card hidden">
+
+            <!-- BARRA DE PROGRESSO -->
+            <div class="progress-wrap">
+                <div class="progress-label" id="progress-label">Pergunta 1 de 10</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar" style="width:10%"></div>
+                </div>
+            </div>
+
+            <!-- IMAGEM DA PERGUNTA -->
+            <div class="question-image-wrap" id="question-image-wrap">
+                <img class="question-img" id="question-img" src="" alt="" />
+            </div>
+
+            <!-- PERGUNTA -->
+            <p class="question-text" id="question-text"></p>
+
+            <!-- OPÇÕES DE RESPOSTA -->
+            <div class="options" id="options-container"></div>
+
+            <!-- PERGUNTA ABERTA -->
+            <div id="open-container" class="hidden">
+                <textarea id="open-input" class="open-input" placeholder="Escreve sua resposta aqui... 🌙"
+                    maxlength="300" rows="4"></textarea>
+                <p class="open-hint">Sem pressa, não existe resposta errada 💌</p>
+                <button class="btn-primary" style="margin-top:18px;" onclick="submitOpenAnswer()">
+                    Finalizar 💖
+                </button>
+            </div>
+
+        </div>
+
+        <!-- TELA DE RESULTADO -->
+        <div id="screen-result" class="card hidden">
+            <img src="assets/logo.jpeg" alt="Logo" class="logo" />
+            <span class="hearts" aria-hidden="true">💍</span>
+            <h2 class="card-title" style="margin-bottom:20px;">Seus resultados</h2>
+
+            <!-- PONTUAÇÃO -->
+            <div class="score-circle">
+                <span class="score-number" id="score-number">0</span>
+                <span class="score-label">/ 9 pontos</span>
+            </div>
+
+            <!-- MENSAGEM DO RESULTADO -->
+            <p class="result-msg" id="result-msg"></p>
+
+            <!-- RESPOSTA DA LUA DE MEL -->
+            <div id="open-answer-display" class="open-answer-display hidden">
+                <span class="open-answer-label">✈️ Nossa lua de mel — sua resposta:</span>
+                <span id="open-answer-text"></span>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- MENSAGEM ROMÂNTICA FINAL -->
+            <p class="result-love-note">
+                "Você pode esquecer as datas, mas nunca esquece de me escolher.<br />
+                Eu te escolheria em todos os universos." 🌙
+            </p>
+
+            <!-- BOTÃO REINICIAR -->
+            <button class="btn-primary" onclick="restartQuiz()">Tentar de novo 🌸</button>
+
+            <!-- BOTÃO WHATSAPP -->
+            <button id="btn-whatsapp" class="btn-primary"
+                style="margin-top:12px; background:linear-gradient(135deg,#25d366,#128c7e);" onclick="openWhatsApp()">
+                Me manda sua resposta no WhatsApp 💌
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script src="scripe.js"></script>
+
+</body>
+
+</html>
